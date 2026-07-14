@@ -1,0 +1,119 @@
+/* ==========================================================================
+   aviso.css — Bloco de aviso / notícia
+   Cartão horizontal com data, título e texto. Uma faixa colorida à esquerda
+   indica o tipo do aviso (informação, manutenção, alerta).
+   ========================================================================== */
+
+/* Lista de avisos: empilhados em largura total (cada aviso é um cartão largo) */
+.aviso-lista {
+  display: grid;
+  gap: var(--espaco-md);
+}
+
+.aviso {
+  display: flex;
+  gap: var(--espaco-lg);
+  padding: var(--espaco-lg) var(--espaco-xl);
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-left: 5px solid var(--cor-primaria); /* faixa indicadora */
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-sm);
+  transition: box-shadow var(--transicao);
+}
+
+.aviso:hover {
+  box-shadow: var(--sombra-md);
+}
+
+/* Variantes de tipo — mudam só a cor da faixa e do rótulo */
+.aviso--manutencao {
+  border-left-color: var(--cor-acento);
+}
+
+.aviso--alerta {
+  border-left-color: #EF4444;
+}
+
+.aviso__data {
+  flex-shrink: 0;
+  width: 64px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  line-height: 1.1;
+}
+
+.aviso--manutencao .aviso__data {
+  color: var(--cor-acento-escura);
+}
+
+.aviso--alerta .aviso__data {
+  color: #DC2626;
+}
+
+.aviso__dia {
+  display: block;
+  font-size: 1.6rem;
+}
+
+.aviso__mes {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cor-texto-suave);
+}
+
+.aviso__corpo {
+  flex: 1;
+}
+
+.aviso__rotulo {
+  display: inline-block;
+  margin-bottom: var(--espaco-xs);
+  padding: 2px 10px;
+  border-radius: var(--raio-completo);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: rgba(79, 70, 229, 0.1);
+  color: var(--cor-primaria);
+}
+
+.aviso--manutencao .aviso__rotulo {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: var(--cor-acento-escura);
+}
+
+.aviso--alerta .aviso__rotulo {
+  background-color: rgba(239, 68, 68, 0.12);
+  color: #DC2626;
+}
+
+.aviso__titulo {
+  font-size: 1.1rem;
+  margin-bottom: var(--espaco-xs);
+}
+
+.aviso__texto {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Em telas estreitas, a data vai para cima do texto */
+@media (max-width: 520px) {
+  .aviso {
+    flex-direction: column;
+    gap: var(--espaco-sm);
+  }
+
+  .aviso__data {
+    display: flex;
+    align-items: baseline;
+    gap: var(--espaco-xs);
+    width: auto;
+    text-align: left;
+  }
+}

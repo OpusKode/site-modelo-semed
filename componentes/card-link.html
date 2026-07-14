@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Componente: Cartão de link</title>
+    <!--
+      ARQUIVO DE REFERENCIA: componente isolado, pronto para abrir.
+      Para reusar numa pagina, copie o trecho entre os marcadores
+      "INICIO CARD-LINK" e "FIM CARD-LINK".
+      A grade (.grade .grade--3) vem do css/secao.css.
+    -->
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/secao.css" />
+    <link rel="stylesheet" href="../css/card-link.css" />
+  </head>
+  <body>
+    <main class="container" style="padding-block: 2rem">
+      <div class="grade grade--3">
+        <!-- INICIO CARD-LINK -->
+        <a class="card-link" href="#">
+          <span class="card-link__icone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </span>
+          <span class="card-link__corpo">
+            <span class="card-link__titulo">
+              Portal da Transparência
+              <span class="card-link__seta" aria-hidden="true">→</span>
+            </span>
+            <span class="card-link__texto">
+              Consulte receitas, despesas e contratos da administração municipal.
+            </span>
+          </span>
+        </a>
+        <!-- FIM CARD-LINK -->
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+/* ==========================================================================
+   formulario.css — Formulário de contato e cartões de dados de contato
+   ========================================================================== */
+
+/* Layout em duas colunas: formulário + informações de contato */
+.contato-grade {
+  display: grid;
+  gap: var(--espaco-2xl);
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .contato-grade {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+/* --- Cartão que envolve o formulário --- */
+.formulario {
+  padding: var(--espaco-2xl);
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-md);
+}
+
+.formulario__grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-xs);
+  margin-bottom: var(--espaco-lg);
+}
+
+.formulario__rotulo {
+  font-weight: 600;
+  color: var(--cor-titulo);
+  font-size: 0.95rem;
+}
+
+/* Marca de campo obrigatório */
+.formulario__obrigatorio {
+  color: #DC2626;
+}
+
+.formulario__campo {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  color: var(--cor-titulo);
+  background-color: var(--cor-superficie-alt);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-sm);
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.formulario__campo::placeholder {
+  color: var(--cor-texto-suave);
+}
+
+/* Realce ao focar o campo (além do anel de foco global) */
+.formulario__campo:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+}
+
+textarea.formulario__campo {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.formulario__envio {
+  width: 100%;
+  margin-top: var(--espaco-xs);
+}
+
+.formulario__nota {
+  margin-top: var(--espaco-md);
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  text-align: center;
+}
+
+/* --- Bloco lateral com dados de contato --- */
+.contato-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-md);
+}
+
+.contato-item {
+  display: flex;
+  gap: var(--espaco-md);
+  align-items: flex-start;
+  padding: var(--espaco-lg);
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-sm);
+}
+
+.contato-item__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--raio-sm);
+  background: var(--gradiente-heroi);
+  color: #fff;
+}
+
+.contato-item__icone svg {
+  width: 22px;
+  height: 22px;
+}
+
+.contato-item__titulo {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cor-texto-suave);
+  margin-bottom: 2px;
+}
+
+.contato-item__valor {
+  color: var(--cor-titulo);
+  font-weight: 500;
+}
+
+.contato-item__valor a {
+  color: var(--cor-primaria);
+}

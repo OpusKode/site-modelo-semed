@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Logomarca do Setor de TI">
+  <defs>
+    <linearGradient id="grad-logo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F46E5" />
+      <stop offset="1" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+  <!-- Quadrado arredondado com o gradiente da marca -->
+  <rect width="64" height="64" rx="16" fill="url(#grad-logo)" />
+  <!-- Símbolo de código "</>" representando o setor de Tecnologia -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 24 L17 32 L25 40" />
+    <path d="M39 24 L47 32 L39 40" />
+    <line x1="35" y1="21" x2="29" y2="43" />
+  </g>
+</svg>

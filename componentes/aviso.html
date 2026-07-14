@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Componente: Aviso</title>
+    <!--
+      ARQUIVO DE REFERENCIA: componente isolado, pronto para abrir.
+      Mostra as tres variantes: padrao (informacao), .aviso--manutencao e
+      .aviso--alerta. Copie um <article class="aviso"> ... </article> para reusar.
+    -->
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/aviso.css" />
+  </head>
+  <body>
+    <main class="container" style="padding-block: 2rem; display: grid; gap: 1rem">
+      <!-- INICIO AVISO (informacao) -->
+      <article class="aviso">
+        <div class="aviso__data">
+          <span class="aviso__dia">12</span>
+          <span class="aviso__mes">Jun</span>
+        </div>
+        <div class="aviso__corpo">
+          <span class="aviso__rotulo">Informação</span>
+          <h3 class="aviso__titulo">Novo sistema de matrículas no ar</h3>
+          <p class="aviso__texto">
+            O portal de matrículas foi atualizado com uma interface mais simples.
+            Em caso de dúvidas, abra um chamado no helpdesk.
+          </p>
+        </div>
+      </article>
+      <!-- FIM AVISO -->
+
+      <!-- Variante: manutenção (faixa âmbar) -->
+      <article class="aviso aviso--manutencao">
+        <div class="aviso__data">
+          <span class="aviso__dia">05</span>
+          <span class="aviso__mes">Jun</span>
+        </div>
+        <div class="aviso__corpo">
+          <span class="aviso__rotulo">Manutenção</span>
+          <h3 class="aviso__titulo">Manutenção programada da rede</h3>
+          <p class="aviso__texto">
+            No próximo sábado, das 8h às 12h, a internet das unidades poderá ficar
+            instável devido a melhorias na infraestrutura.
+          </p>
+        </div>
+      </article>
+
+      <!-- Variante: alerta (faixa vermelha) -->
+      <article class="aviso aviso--alerta">
+        <div class="aviso__data">
+          <span class="aviso__dia">28</span>
+          <span class="aviso__mes">Mai</span>
+        </div>
+        <div class="aviso__corpo">
+          <span class="aviso__rotulo">Alerta</span>
+          <h3 class="aviso__titulo">Atenção a e-mails de phishing</h3>
+          <p class="aviso__texto">
+            Não clique em links suspeitos nem informe senhas por e-mail. Na
+            dúvida, confirme com o setor de TI antes de prosseguir.
+          </p>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

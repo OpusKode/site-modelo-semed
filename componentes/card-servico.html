@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Componente: Cartão de serviço</title>
+    <!--
+      ARQUIVO DE REFERENCIA: componente isolado, pronto para abrir.
+      Para reusar numa pagina, copie o trecho entre os marcadores
+      "INICIO CARD-SERVICO" e "FIM CARD-SERVICO".
+      A grade (.grade .grade--3) vem do css/secao.css.
+    -->
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/secao.css" />
+    <link rel="stylesheet" href="../css/card-servico.css" />
+  </head>
+  <body>
+    <main class="container" style="padding-block: 2rem">
+      <div class="grade grade--3">
+        <!-- INICIO CARD-SERVICO -->
+        <article class="card-servico">
+          <span class="card-servico__icone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 14v-2a9 9 0 0 1 18 0v2" />
+              <rect x="3" y="13" width="4" height="7" rx="1.5" />
+              <rect x="17" y="13" width="4" height="7" rx="1.5" />
+              <path d="M21 19a4 4 0 0 1-4 4h-3" />
+            </svg>
+          </span>
+          <h3 class="card-servico__titulo">Suporte ao usuário</h3>
+          <p class="card-servico__texto">
+            Central de chamados (helpdesk) para atender dúvidas e problemas de
+            servidores e escolas, com acompanhamento até a solução.
+          </p>
+        </article>
+        <!-- FIM CARD-SERVICO -->
+      </div>
+    </main>
+  </body>
+</html>

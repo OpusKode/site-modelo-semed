@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Componente: Cabeçalho</title>
+    <!--
+      ARQUIVO DE REFERENCIA: mostra o componente isolado, pronto para abrir.
+      Para reusar numa pagina na raiz do site, copie o trecho entre os
+      marcadores "INICIO CABECALHO" e "FIM CABECALHO" e ajuste os caminhos
+      relativos (troque "../assets/" por "assets/" e "../index.html" por "index.html").
+    -->
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/cabecalho.css" />
+  </head>
+  <body>
+    <!-- INÍCIO CABEÇALHO -->
+    <header class="cabecalho">
+      <div class="container cabecalho__interno">
+        <a class="cabecalho__marca" href="../index.html">
+          <!-- Logo decorativa (o nome aparece em texto ao lado), por isso alt="" -->
+          <img class="cabecalho__logo" src="../assets/favicon.svg" alt="" />
+          <span class="cabecalho__marca-texto">
+            <span class="cabecalho__marca-titulo">Setor de TI</span>
+            <span class="cabecalho__marca-sub">Secretaria Municipal de Educação</span>
+          </span>
+        </a>
+        <nav class="cabecalho__nav" aria-label="Navegação principal">
+          <a class="cabecalho__link" href="../index.html" aria-current="page">Início</a>
+          <a class="cabecalho__link" href="../sobre.html">O Setor</a>
+          <a class="cabecalho__link" href="../servicos.html">Serviços</a>
+          <a class="cabecalho__link" href="../links.html">Links úteis</a>
+          <a class="cabecalho__link" href="../contato.html">Contato</a>
+        </nav>
+      </div>
+    </header>
+    <!-- FIM CABEÇALHO -->
+  </body>
+</html>

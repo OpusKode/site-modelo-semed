@@ -1,0 +1,53 @@
+/* ==========================================================================
+   card-servico.css — Cartão de serviço (ícone + título + descrição)
+   Sombra suave, cantos arredondados e leve elevação no :hover.
+   ========================================================================== */
+
+.card-servico {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-sm);
+  height: 100%;
+  padding: var(--espaco-xl);
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-sm);
+  /* Anima sombra e posição para a elevação no hover */
+  transition: transform var(--transicao), box-shadow var(--transicao),
+    border-color var(--transicao);
+}
+
+.card-servico:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-lg);
+  border-color: transparent;
+}
+
+/* Caixinha do ícone, com gradiente da marca */
+.card-servico__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: var(--espaco-sm);
+  border-radius: var(--raio-md);
+  background: var(--gradiente-heroi);
+  color: #fff;
+}
+
+.card-servico__icone svg {
+  width: 26px;
+  height: 26px;
+}
+
+.card-servico__titulo {
+  font-size: 1.2rem;
+}
+
+.card-servico__texto {
+  color: var(--cor-texto);
+  font-size: 0.98rem;
+  margin: 0;
+}

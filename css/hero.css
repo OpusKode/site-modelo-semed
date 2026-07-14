@@ -1,0 +1,113 @@
+/* ==========================================================================
+   hero.css — Seção de destaque do topo (herói)
+   Gradiente índigo→ciano com animação sutil, título forte e botões.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  /* background-size maior que 100% dá "espaço" para o gradiente se mover */
+  background: var(--gradiente-heroi);
+  background-size: 200% 200%;
+  color: #fff;
+  text-align: center;
+  /* Animação lenta e discreta do gradiente */
+  animation: hero-gradiente 16s ease infinite;
+}
+
+/* Desloca o ponto do gradiente de um lado a outro, em loop */
+@keyframes hero-gradiente {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Brilhos decorativos (formas suaves) feitos só com CSS */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.hero::before {
+  width: 320px;
+  height: 320px;
+  top: -120px;
+  right: -80px;
+}
+
+.hero::after {
+  width: 260px;
+  height: 260px;
+  bottom: -120px;
+  left: -60px;
+}
+
+.hero__interno {
+  position: relative; /* fica acima dos brilhos */
+  z-index: 1;
+  padding-block: clamp(3.5rem, 2rem + 8vw, 7rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-lg);
+}
+
+/* Variante compacta — usada como cabeçalho das páginas internas */
+.hero--compacto .hero__interno {
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+}
+
+.hero__selo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-xs);
+  padding: var(--espaco-xs) var(--espaco-md);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--raio-completo);
+  font-size: 0.85rem;
+  font-weight: 500;
+  backdrop-filter: blur(4px);
+}
+
+.hero__titulo {
+  color: #fff;
+  max-width: 18ch;
+}
+
+.hero__subtitulo {
+  max-width: 56ch;
+  margin-inline: auto;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hero__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-md);
+  justify-content: center;
+}
+
+/* O botão de contorno sobre o gradiente precisa de borda/texto claros */
+.hero .btn-contorno {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.hero .btn-contorno:hover {
+  background-color: #fff;
+  color: var(--cor-primaria);
+  border-color: #fff;
+}

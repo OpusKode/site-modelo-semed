@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Componente: Formulário de contato</title>
+    <!--
+      ARQUIVO DE REFERENCIA: componente isolado, pronto para abrir.
+      Copie o trecho entre os marcadores "INICIO FORMULARIO" e "FIM FORMULARIO".
+      Sem JavaScript/back-end, o envio usa action="mailto:". Em producao, troque
+      por um endereco do servidor que processe a mensagem.
+    -->
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/formulario.css" />
+  </head>
+  <body>
+    <main class="container" style="padding-block: 2rem; max-width: 640px">
+      <!-- INICIO FORMULARIO -->
+      <form
+        class="formulario"
+        action="mailto:ti@exemplo.gov.br"
+        method="post"
+        enctype="text/plain"
+      >
+        <h2 class="apenas-leitor">Formulário de contato</h2>
+
+        <div class="formulario__grupo">
+          <label class="formulario__rotulo" for="nome">
+            Nome
+            <span class="formulario__obrigatorio" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="formulario__campo"
+            type="text"
+            id="nome"
+            name="nome"
+            placeholder="Seu nome completo"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="formulario__grupo">
+          <label class="formulario__rotulo" for="email">
+            E-mail
+            <span class="formulario__obrigatorio" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="formulario__campo"
+            type="email"
+            id="email"
+            name="email"
+            placeholder="voce@exemplo.gov.br"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="formulario__grupo">
+          <label class="formulario__rotulo" for="mensagem">
+            Mensagem
+            <span class="formulario__obrigatorio" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            class="formulario__campo"
+            id="mensagem"
+            name="mensagem"
+            placeholder="Descreva a sua dúvida ou solicitação"
+            required
+          ></textarea>
+        </div>
+
+        <button class="btn btn-acento formulario__envio" type="submit">
+          Enviar mensagem
+        </button>
+
+        <p class="formulario__nota">
+          Ao enviar, o seu programa de e-mail será aberto para concluir o envio.
+        </p>
+      </form>
+      <!-- FIM FORMULARIO -->
+    </main>
+  </body>
+</html>

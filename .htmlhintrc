@@ -1,0 +1,13 @@
+{
+  "doctype-first": true,
+  "title-require": true,
+  "tag-pair": true,
+  "tagname-lowercase": true,
+  "attr-lowercase": ["viewBox", "preserveAspectRatio"],
+  "attr-value-double-quotes": true,
+  "attr-no-duplication": true,
+  "spec-char-escape": true,
+  "id-unique": true,
+  "src-not-empty": true,
+  "alt-require": true
+}

@@ -1,0 +1,306 @@
+/* ==========================================================================
+   base.css — Fundação do site
+   - Reset leve
+   - Variáveis de design (cores, tipografia, espaçamento) no :root
+   - Estilos globais (corpo, títulos, links, foco)
+   - Modo escuro automático e respeito a "movimento reduzido"
+   Tudo que é global mora aqui. Componentes têm seus próprios arquivos.
+   ========================================================================== */
+
+/* ----------------------------------------------------------------------------
+   1. Variáveis de design (Design Tokens)
+   Centralizar cor/tipografia/espaçamento aqui deixa o site coerente e fácil
+   de re-tematizar: muda-se num lugar só.
+---------------------------------------------------------------------------- */
+:root {
+  /* Cores da marca */
+  --cor-primaria: #4F46E5;        /* índigo */
+  --cor-primaria-escura: #4338CA; /* hover de elementos índigo */
+  --cor-secundaria: #06B6D4;      /* ciano */
+  --cor-acento: #F59E0B;          /* âmbar — só em CTAs/destaques pontuais */
+  --cor-acento-escura: #D97706;
+
+  /* Texto */
+  --cor-titulo: #0F172A;          /* títulos */
+  --cor-texto: #475569;           /* corpo */
+  --cor-texto-suave: #64748B;     /* legendas, textos auxiliares */
+
+  /* Superfícies */
+  --cor-superficie: #FFFFFF;      /* cartões e blocos elevados */
+  --cor-superficie-alt: #F8FAFC;  /* fundo da página / seções alternadas */
+  --cor-borda: #E2E8F0;
+
+  /* Gradiente do herói */
+  --gradiente-heroi: linear-gradient(135deg, #4F46E5, #06B6D4);
+
+  /* Tipografia — Inter (Google Fonts) com fontes do sistema como reserva */
+  --fonte-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+
+  /* Escala de espaçamento (mantém o ritmo vertical consistente) */
+  --espaco-xs: 0.5rem;
+  --espaco-sm: 0.75rem;
+  --espaco-md: 1rem;
+  --espaco-lg: 1.5rem;
+  --espaco-xl: 2rem;
+  --espaco-2xl: 3rem;
+  --espaco-3xl: 5rem;
+
+  /* Cantos arredondados */
+  --raio-sm: 8px;
+  --raio-md: 14px;
+  --raio-lg: 22px;
+  --raio-completo: 999px;
+
+  /* Sombras suaves (elevação dos cartões) */
+  --sombra-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --sombra-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --sombra-lg: 0 20px 45px rgba(15, 23, 42, 0.14);
+
+  /* Transições */
+  --transicao: 200ms ease;
+  --transicao-lenta: 400ms ease;
+
+  /* Largura máxima confortável de leitura/layout */
+  --largura-conteudo: 1120px;
+}
+
+/* ----------------------------------------------------------------------------
+   2. Reset leve
+   Normaliza apenas o essencial sem apagar estilos úteis do navegador.
+---------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* largura/altura incluem padding e borda */
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* rolagem suave ao clicar em âncoras */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--fonte-base);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--cor-texto);
+  background-color: var(--cor-superficie-alt);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* O conteúdo nunca encosta nas bordas em telas largas */
+  min-height: 100vh;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%; /* imagens nunca estouram o container */
+}
+
+/* ----------------------------------------------------------------------------
+   3. Tipografia
+   Hierarquia clara de tamanhos e bom respiro entre os elementos.
+---------------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--cor-titulo);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.25rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  max-width: 65ch; /* largura de leitura confortável */
+}
+
+a {
+  color: var(--cor-primaria);
+  text-decoration: none;
+  transition: color var(--transicao);
+}
+
+a:hover {
+  color: var(--cor-primaria-escura);
+  text-decoration: underline;
+}
+
+ul,
+ol {
+  padding-left: 1.25rem;
+}
+
+/* ----------------------------------------------------------------------------
+   4. Layout utilitário
+   .container centraliza e limita a largura; .secao-alt pinta o fundo.
+---------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--largura-conteudo);
+  margin-inline: auto;
+  padding-inline: var(--espaco-lg);
+}
+
+/* Esconde visualmente, mas mantém acessível a leitores de tela */
+.apenas-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Link "pular para o conteúdo" — aparece só ao receber foco via teclado */
+.pular-link {
+  position: absolute;
+  left: var(--espaco-md);
+  top: -100px;
+  z-index: 1000;
+  background: var(--cor-primaria);
+  color: #fff;
+  padding: var(--espaco-sm) var(--espaco-md);
+  border-radius: var(--raio-sm);
+  transition: top var(--transicao);
+}
+
+.pular-link:focus {
+  top: var(--espaco-md);
+  text-decoration: none;
+}
+
+/* ----------------------------------------------------------------------------
+   5. Botões (elementos globais, usados em herói, CTA e formulário)
+---------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-xs);
+  padding: 0.8rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--raio-completo);
+  cursor: pointer;
+  transition: transform var(--transicao), box-shadow var(--transicao),
+    background-color var(--transicao), border-color var(--transicao),
+    color var(--transicao);
+}
+
+.btn:hover {
+  text-decoration: none;
+  transform: translateY(-2px); /* leve elevação ao passar o mouse */
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Botão primário — índigo */
+.btn-primario {
+  background-color: var(--cor-primaria);
+  color: #fff;
+  box-shadow: var(--sombra-md);
+}
+
+.btn-primario:hover {
+  background-color: var(--cor-primaria-escura);
+  color: #fff;
+}
+
+/* Botão de ação principal — âmbar (uso pontual, alta visibilidade) */
+.btn-acento {
+  background-color: var(--cor-acento);
+  color: #0F172A; /* texto escuro garante contraste sobre o âmbar */
+  box-shadow: var(--sombra-md);
+}
+
+.btn-acento:hover {
+  background-color: var(--cor-acento-escura);
+  color: #0F172A;
+}
+
+/* Botão de contorno — usado sobre o gradiente do herói */
+.btn-contorno {
+  background-color: transparent;
+  border-color: currentColor;
+  color: var(--cor-primaria);
+}
+
+.btn-contorno:hover {
+  background-color: var(--cor-primaria);
+  color: #fff;
+  border-color: var(--cor-primaria);
+}
+
+/* ----------------------------------------------------------------------------
+   6. Foco visível (acessibilidade por teclado)
+   Anel de foco bonito e bem visível em qualquer elemento interativo.
+---------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--cor-secundaria);
+  outline-offset: 3px;
+  border-radius: var(--raio-sm);
+}
+
+/* ----------------------------------------------------------------------------
+   7. Modo escuro automático
+   Reaproveita TODO o site só trocando as variáveis de cor.
+---------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cor-titulo: #F1F5F9;
+    --cor-texto: #CBD5E1;
+    --cor-texto-suave: #94A3B8;
+
+    --cor-superficie: #1E293B;     /* cartões */
+    --cor-superficie-alt: #0F172A; /* fundo da página */
+    --cor-borda: #334155;
+
+    --sombra-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --sombra-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --sombra-lg: 0 20px 45px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   8. Movimento reduzido
+   Respeita quem prefere menos animações (configuração do sistema).
+---------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

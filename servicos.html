@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Serviços — Setor de TI | Secretaria Municipal de Educação</title>
+    <meta
+      name="description"
+      content="Serviços do Setor de TI: suporte ao usuário, manutenção de equipamentos, infraestrutura e redes, sistemas educacionais, e-mail institucional e segurança da informação."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+    <!-- Fonte Inter via Google Fonts (apenas CSS, sem JavaScript) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- Estilos: base sempre; depois cada componente usado nesta página -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/cabecalho.css" />
+    <link rel="stylesheet" href="css/rodape.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/secao.css" />
+    <link rel="stylesheet" href="css/card-servico.css" />
+  </head>
+  <body>
+    <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- ============================ CABEÇALHO ============================ -->
+    <header class="cabecalho">
+      <div class="container cabecalho__interno">
+        <a class="cabecalho__marca" href="index.html">
+          <img class="cabecalho__logo" src="assets/favicon.svg" alt="" />
+          <span class="cabecalho__marca-texto">
+            <span class="cabecalho__marca-titulo">Setor de TI</span>
+            <span class="cabecalho__marca-sub">Secretaria Municipal de Educação</span>
+          </span>
+        </a>
+        <nav class="cabecalho__nav" aria-label="Navegação principal">
+          <a class="cabecalho__link" href="index.html">Início</a>
+          <a class="cabecalho__link" href="sobre.html">O Setor</a>
+          <a class="cabecalho__link" href="servicos.html" aria-current="page">Serviços</a>
+          <a class="cabecalho__link" href="links.html">Links úteis</a>
+          <a class="cabecalho__link" href="contato.html">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <!-- ===================== CABEÇALHO DA PÁGINA ===================== -->
+      <section class="hero hero--compacto">
+        <div class="container hero__interno">
+          <h1 class="hero__titulo">Serviços</h1>
+          <p class="hero__subtitulo">
+            Conheça as áreas de atuação do setor de TI e como podemos ajudar a
+            sua escola ou unidade.
+          </p>
+        </div>
+      </section>
+
+      <!-- ========================= GRADE DE SERVIÇOS ========================= -->
+      <section class="secao" aria-labelledby="titulo-servicos">
+        <div class="container">
+          <h2 class="apenas-leitor" id="titulo-servicos">Lista de serviços</h2>
+
+          <div class="grade grade--3">
+            <!-- Suporte ao usuário (helpdesk) -->
+            <article class="card-servico">
+              <span class="card-servico__icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 14v-2a9 9 0 0 1 18 0v2" />
+                  <rect x="3" y="13" width="4" height="7" rx="1.5" />
+                  <rect x="17" y="13" width="4" height="7" rx="1.5" />
+                  <path d="M21 19a4 4 0 0 1-4 4h-3" />
+                </svg>
+              </span>
+              <h3 class="card-servico__titulo">Suporte ao usuário</h3>
+              <p class="card-servico__texto">
+                Central de chamados (helpdesk) para atender dúvidas e problemas de
+                servidores e escolas, com acompanhamento até a solução.
+              </p>
+            </article>
+
+            <!-- Manutenção de equipamentos -->
+            <article class="card-servico">
+              <span class="card-servico__icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+              </span>
+              <h3 class="card-servico__titulo">Manutenção de equipamentos</h3>
+              <p class="card-servico__texto">
+                Conserto e configuração de computadores, notebooks, impressoras e
+                periféricos das unidades educacionais.
+              </p>
+            </article>
+
+            <!-- Infraestrutura e redes -->
+            <article class="card-servico">
+              <span class="card-servico__icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="8" rx="2" />
+                  <rect x="2" y="13" width="20" height="8" rx="2" />
+                  <line x1="6" y1="7" x2="6.01" y2="7" />
+                  <line x1="6" y1="17" x2="6.01" y2="17" />
+                </svg>
+              </span>
+              <h3 class="card-servico__titulo">Infraestrutura e redes</h3>
+              <p class="card-servico__texto">
+                Planejamento e manutenção de servidores, links de internet, redes
+                cabeadas e wi-fi nas escolas e na sede.
+              </p>
+            </article>
+
+            <!-- Sistemas e portais educacionais -->
+            <article class="card-servico">
+              <span class="card-servico__icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </span>
+              <h3 class="card-servico__titulo">Sistemas e portais educacionais</h3>
+              <p class="card-servico__texto">
+                Implantação e suporte dos sistemas de matrícula, diário eletrônico
+                e demais portais usados pela rede.
+              </p>
+            </article>
+
+            <!-- E-mail e contas institucionais -->
+            <article class="card-servico">
+              <span class="card-servico__icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-10 5L2 7" />
+                </svg>
+              </span>
+              <h3 class="card-servico__titulo">E-mail e contas institucionais</h3>
+              <p class="card-servico__texto">
+                Criação e gestão de e-mails e contas de acesso aos sistemas, com
+                redefinição de senha quando necessário.
+              </p>
+            </article>
+
+            <!-- Segurança da informação -->
+            <article class="card-servico">
+              <span class="card-servico__icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <h3 class="card-servico__titulo">Segurança da informação</h3>
+              <p class="card-servico__texto">
+                Backups, controle de acesso, proteção contra ameaças e orientação
+                de boas práticas para toda a rede.
+              </p>
+            </article>
+          </div>
+
+          <!-- Chamada para ação ao final da grade -->
+          <div class="cta espaco-topo">
+            <h2 class="cta__titulo">Não encontrou o que precisava?</h2>
+            <p class="cta__texto">
+              Fale com a nossa equipe e descubra como o setor de TI pode ajudar a
+              sua unidade.
+            </p>
+            <a class="btn btn-acento" href="contato.html">Entrar em contato</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================== RODAPÉ ============================== -->
+    <footer class="rodape">
+      <div class="container rodape__interno">
+        <div>
+          <a class="rodape__marca" href="index.html">
+            <img class="rodape__logo" src="assets/favicon.svg" alt="" />
+            <span>Setor de TI</span>
+          </a>
+          <p class="rodape__texto">
+            Tecnologia a serviço da educação pública municipal. Suporte,
+            infraestrutura e sistemas para escolas e unidades administrativas.
+          </p>
+        </div>
+        <div>
+          <h2 class="rodape__titulo">Navegação</h2>
+          <ul class="rodape__lista">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="sobre.html">O Setor</a></li>
+            <li><a href="servicos.html">Serviços</a></li>
+            <li><a href="links.html">Links úteis</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="rodape__titulo">Contato</h2>
+          <ul class="rodape__lista">
+            <li>(00) 0000-0000</li>
+            <li><a href="mailto:ti@exemplo.gov.br">ti@exemplo.gov.br</a></li>
+            <li>Rua Exemplo, 123 — Centro</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape__base">
+        <div class="container">
+          <p>
+            © 2026 Setor de TI — Secretaria Municipal de Educação. Site-modelo
+            para fins didáticos.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+/* ==========================================================================
+   cabecalho.css — Cabeçalho fixo com efeito de vidro (glassmorphism)
+   O cabeçalho gruda no topo ao rolar (sticky) e usa backdrop-filter para
+   desfocar o conteúdo que passa por baixo.
+   ========================================================================== */
+
+.cabecalho {
+  position: sticky; /* acompanha a rolagem grudando no topo */
+  top: 0;
+  z-index: 100;
+  /* Fundo translúcido + desfoque = efeito de vidro */
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.cabecalho__interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--espaco-md);
+  padding-block: var(--espaco-md);
+}
+
+/* --- Logomarca --- */
+.cabecalho__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-sm);
+  color: var(--cor-titulo);
+  font-weight: 700;
+}
+
+.cabecalho__marca:hover {
+  text-decoration: none;
+  color: var(--cor-titulo);
+}
+
+.cabecalho__logo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.cabecalho__marca-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.cabecalho__marca-titulo {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.cabecalho__marca-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--cor-texto-suave);
+}
+
+/* --- Navegação --- */
+.cabecalho__nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espaco-xs);
+}
+
+.cabecalho__link {
+  position: relative;
+  padding: var(--espaco-xs) var(--espaco-md);
+  border-radius: var(--raio-completo);
+  color: var(--cor-texto);
+  font-weight: 500;
+  transition: color var(--transicao), background-color var(--transicao);
+}
+
+.cabecalho__link:hover {
+  color: var(--cor-primaria);
+  background-color: rgba(79, 70, 229, 0.08);
+  text-decoration: none;
+}
+
+/* Página atual — marcada também com aria-current="page" no HTML */
+.cabecalho__link[aria-current="page"] {
+  color: var(--cor-primaria);
+  background-color: rgba(79, 70, 229, 0.1);
+  font-weight: 600;
+}
+
+/* --- Responsivo --- */
+/* Em telas estreitas, a marca fica em cima e a navegação embaixo, centralizada.
+   Sem menu "hambúrguer" porque isso exigiria JavaScript. */
+@media (max-width: 720px) {
+  .cabecalho__interno {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cabecalho__nav {
+    justify-content: center;
+  }
+}
+
+/* Ajuste do vidro no modo escuro */
+@media (prefers-color-scheme: dark) {
+  .cabecalho {
+    background-color: rgba(15, 23, 42, 0.7);
+  }
+
+  .cabecalho__link:hover {
+    background-color: rgba(129, 140, 248, 0.16);
+  }
+}

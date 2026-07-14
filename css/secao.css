@@ -1,0 +1,167 @@
+/* ==========================================================================
+   secao.css — Seções de conteúdo e grades reutilizáveis
+   Define o ritmo vertical das seções e os grids responsivos usados
+   pelas grades de cartões (serviços e links).
+   ========================================================================== */
+
+.secao {
+  padding-block: var(--espaco-3xl);
+}
+
+/* Variante com fundo levemente diferente, para alternar seções */
+.secao--alt {
+  background-color: var(--cor-superficie-alt);
+}
+
+/* No modo escuro, a seção alternada ganha um tom um pouco mais claro
+   para se distinguir do fundo da página */
+@media (prefers-color-scheme: dark) {
+  .secao--alt {
+    background-color: #162133;
+  }
+}
+
+/* Cabeçalho da seção (título + subtítulo), normalmente centralizado */
+.secao__cabecalho {
+  text-align: center;
+  max-width: 60ch;
+  margin-inline: auto;
+  margin-bottom: var(--espaco-2xl);
+}
+
+.secao__titulo {
+  margin-bottom: var(--espaco-sm);
+}
+
+.secao__subtitulo {
+  color: var(--cor-texto-suave);
+  font-size: 1.1rem;
+  margin-inline: auto;
+}
+
+/* Pequena etiqueta acima do título da seção */
+.secao__etiqueta {
+  display: inline-block;
+  margin-bottom: var(--espaco-sm);
+  color: var(--cor-secundaria);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Grades responsivas (mobile-first)
+   auto-fit + minmax: as colunas se ajustam sozinhas ao espaço disponível.
+-------------------------------------------------------------------------- */
+.grade {
+  display: grid;
+  gap: var(--espaco-lg);
+  grid-template-columns: 1fr; /* 1 coluna no celular */
+}
+
+@media (min-width: 560px) {
+  .grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .grade--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Conteúdo de texto longo (página "O Setor"): largura confortável */
+.prosa {
+  max-width: 70ch;
+  margin-inline: auto;
+}
+
+.prosa > * + * {
+  margin-top: var(--espaco-md); /* respiro entre parágrafos */
+}
+
+.prosa h2 {
+  margin-top: var(--espaco-xl);
+}
+
+/* --------------------------------------------------------------------------
+   Chamada para ação (CTA) — faixa em gradiente com botão
+   Ex.: "Precisa de suporte?" no final da página inicial.
+-------------------------------------------------------------------------- */
+.cta {
+  text-align: center;
+  padding: var(--espaco-2xl);
+  border-radius: var(--raio-lg);
+  background: var(--gradiente-heroi);
+  color: #fff;
+  box-shadow: var(--sombra-lg);
+}
+
+.cta__titulo {
+  color: #fff;
+  margin-bottom: var(--espaco-sm);
+}
+
+.cta__texto {
+  max-width: 52ch;
+  margin: 0 auto var(--espaco-lg);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.1rem;
+}
+
+/* Lista de blocos de destaque (página "O Setor": missão, visão, valores) */
+.destaques {
+  display: grid;
+  gap: var(--espaco-lg);
+  grid-template-columns: 1fr;
+  margin-top: var(--espaco-2xl);
+}
+
+@media (min-width: 760px) {
+  .destaques {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.destaque {
+  padding: var(--espaco-xl);
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-sm);
+}
+
+.destaque__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--espaco-md);
+  border-radius: var(--raio-md);
+  background: var(--gradiente-heroi);
+  color: #fff;
+}
+
+.destaque__icone svg {
+  width: 24px;
+  height: 24px;
+}
+
+.destaque__titulo {
+  margin-bottom: var(--espaco-xs);
+}
+
+/* --------------------------------------------------------------------------
+   Pequenos utilitários de alinhamento/espaçamento
+-------------------------------------------------------------------------- */
+.acao-central {
+  text-align: center;
+  margin-top: var(--espaco-2xl);
+}
+
+.espaco-topo {
+  margin-top: var(--espaco-2xl);
+}

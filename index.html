@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Início — Setor de TI | Secretaria Municipal de Educação</title>
+    <meta
+      name="description"
+      content="Setor de Tecnologia da Informação da Secretaria Municipal de Educação: suporte, infraestrutura, sistemas e segurança a serviço das escolas."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+    <!-- Fonte Inter via Google Fonts (apenas CSS, sem JavaScript) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- Estilos: base sempre; depois cada componente usado nesta página -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/cabecalho.css" />
+    <link rel="stylesheet" href="css/rodape.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/secao.css" />
+    <link rel="stylesheet" href="css/card-servico.css" />
+    <link rel="stylesheet" href="css/aviso.css" />
+  </head>
+  <body>
+    <!-- Link de acessibilidade: pula direto para o conteúdo (visível ao focar) -->
+    <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- ============================ CABEÇALHO ============================ -->
+    <header class="cabecalho">
+      <div class="container cabecalho__interno">
+        <a class="cabecalho__marca" href="index.html">
+          <!-- Logo decorativa (o nome aparece em texto ao lado), por isso alt="" -->
+          <img class="cabecalho__logo" src="assets/favicon.svg" alt="" />
+          <span class="cabecalho__marca-texto">
+            <span class="cabecalho__marca-titulo">Setor de TI</span>
+            <span class="cabecalho__marca-sub">Secretaria Municipal de Educação</span>
+          </span>
+        </a>
+        <nav class="cabecalho__nav" aria-label="Navegação principal">
+          <a class="cabecalho__link" href="index.html" aria-current="page">Início</a>
+          <a class="cabecalho__link" href="sobre.html">O Setor</a>
+          <a class="cabecalho__link" href="servicos.html">Serviços</a>
+          <a class="cabecalho__link" href="links.html">Links úteis</a>
+          <a class="cabecalho__link" href="contato.html">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <!-- ============================== HERÓI ============================== -->
+      <section class="hero">
+        <div class="container hero__interno">
+          <span class="hero__selo">Tecnologia a serviço da educação</span>
+          <h1 class="hero__titulo">Bem-vindo ao Setor de TI</h1>
+          <p class="hero__subtitulo">
+            Cuidamos da tecnologia que mantém as escolas e unidades da rede
+            municipal funcionando: suporte, infraestrutura, sistemas e segurança
+            da informação — tudo em um só lugar.
+          </p>
+          <div class="hero__acoes">
+            <a class="btn btn-acento" href="contato.html">Precisa de suporte?</a>
+            <a class="btn btn-contorno" href="sobre.html">Conheça o setor</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================== SERVIÇOS EM DESTAQUE ====================== -->
+      <section class="secao" aria-labelledby="titulo-servicos">
+        <div class="container">
+          <div class="secao__cabecalho">
+            <span class="secao__etiqueta">O que fazemos</span>
+            <h2 class="secao__titulo" id="titulo-servicos">Serviços em destaque</h2>
+            <p class="secao__subtitulo">
+              Conheça algumas das frentes em que atuamos para apoiar o dia a dia
+              das escolas e da administração.
+            </p>
+          </div>
+
+          <div class="grade grade--3">
+            <!-- Cartão de serviço: ícone + título + descrição curta -->
+            <article class="card-servico">
+              <span class="card-servico__icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 14v-2a9 9 0 0 1 18 0v2" />
+                  <rect x="3" y="13" width="4" height="7" rx="1.5" />
+                  <rect x="17" y="13" width="4" height="7" rx="1.5" />
+                  <path d="M21 19a4 4 0 0 1-4 4h-3" />
+                </svg>
+              </span>
+              <h3 class="card-servico__titulo">Suporte ao usuário</h3>
+              <p class="card-servico__texto">
+                Atendimento de chamados (helpdesk) para servidores e escolas, com
+                orientação rápida para problemas do dia a dia.
+              </p>
+            </article>
+
+            <article class="card-servico">
+              <span class="card-servico__icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="3" width="20" height="8" rx="2" />
+                  <rect x="2" y="13" width="20" height="8" rx="2" />
+                  <line x1="6" y1="7" x2="6.01" y2="7" />
+                  <line x1="6" y1="17" x2="6.01" y2="17" />
+                </svg>
+              </span>
+              <h3 class="card-servico__titulo">Infraestrutura e redes</h3>
+              <p class="card-servico__texto">
+                Instalação e manutenção de servidores, internet e redes locais
+                nas unidades educacionais.
+              </p>
+            </article>
+
+            <article class="card-servico">
+              <span class="card-servico__icone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <h3 class="card-servico__titulo">Segurança da informação</h3>
+              <p class="card-servico__texto">
+                Boas práticas, backup e proteção de dados para manter as
+                informações da rede seguras.
+              </p>
+            </article>
+          </div>
+
+          <p class="acao-central">
+            <a class="btn btn-primario" href="servicos.html">Ver todos os serviços</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- ========================= AVISOS / NOTÍCIAS ========================= -->
+      <section class="secao secao--alt" aria-labelledby="titulo-avisos">
+        <div class="container">
+          <div class="secao__cabecalho">
+            <span class="secao__etiqueta">Comunicados</span>
+            <h2 class="secao__titulo" id="titulo-avisos">Avisos e notícias</h2>
+            <p class="secao__subtitulo">
+              Fique por dentro das novidades, manutenções programadas e alertas
+              do setor.
+            </p>
+          </div>
+
+          <div class="aviso-lista">
+            <!-- Aviso de informação (faixa índigo, padrão) -->
+            <article class="aviso">
+              <div class="aviso__data">
+                <span class="aviso__dia">12</span>
+                <span class="aviso__mes">Jun</span>
+              </div>
+              <div class="aviso__corpo">
+                <span class="aviso__rotulo">Informação</span>
+                <h3 class="aviso__titulo">Novo sistema de matrículas no ar</h3>
+                <p class="aviso__texto">
+                  O portal de matrículas foi atualizado com uma interface mais
+                  simples. Em caso de dúvidas, abra um chamado no helpdesk.
+                </p>
+              </div>
+            </article>
+
+            <!-- Aviso de manutenção (faixa âmbar) -->
+            <article class="aviso aviso--manutencao">
+              <div class="aviso__data">
+                <span class="aviso__dia">05</span>
+                <span class="aviso__mes">Jun</span>
+              </div>
+              <div class="aviso__corpo">
+                <span class="aviso__rotulo">Manutenção</span>
+                <h3 class="aviso__titulo">Manutenção programada da rede</h3>
+                <p class="aviso__texto">
+                  No próximo sábado, das 8h às 12h, a internet das unidades poderá
+                  ficar instável devido a melhorias na infraestrutura.
+                </p>
+              </div>
+            </article>
+
+            <!-- Aviso de alerta (faixa vermelha) -->
+            <article class="aviso aviso--alerta">
+              <div class="aviso__data">
+                <span class="aviso__dia">28</span>
+                <span class="aviso__mes">Mai</span>
+              </div>
+              <div class="aviso__corpo">
+                <span class="aviso__rotulo">Alerta</span>
+                <h3 class="aviso__titulo">Atenção a e-mails de phishing</h3>
+                <p class="aviso__texto">
+                  Não clique em links suspeitos nem informe senhas por e-mail. Na
+                  dúvida, confirme com o setor de TI antes de prosseguir.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= CHAMADA PARA AÇÃO ========================= -->
+      <section class="secao">
+        <div class="container">
+          <div class="cta">
+            <h2 class="cta__titulo">Precisa de suporte?</h2>
+            <p class="cta__texto">
+              Nossa equipe está pronta para ajudar com problemas de equipamentos,
+              sistemas, e-mail e redes. Fale com a gente.
+            </p>
+            <a class="btn btn-acento" href="contato.html">Abrir um chamado</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================== RODAPÉ ============================== -->
+    <footer class="rodape">
+      <div class="container rodape__interno">
+        <div>
+          <a class="rodape__marca" href="index.html">
+            <img class="rodape__logo" src="assets/favicon.svg" alt="" />
+            <span>Setor de TI</span>
+          </a>
+          <p class="rodape__texto">
+            Tecnologia a serviço da educação pública municipal. Suporte,
+            infraestrutura e sistemas para escolas e unidades administrativas.
+          </p>
+        </div>
+        <div>
+          <h2 class="rodape__titulo">Navegação</h2>
+          <ul class="rodape__lista">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="sobre.html">O Setor</a></li>
+            <li><a href="servicos.html">Serviços</a></li>
+            <li><a href="links.html">Links úteis</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="rodape__titulo">Contato</h2>
+          <ul class="rodape__lista">
+            <li>(00) 0000-0000</li>
+            <li><a href="mailto:ti@exemplo.gov.br">ti@exemplo.gov.br</a></li>
+            <li>Rua Exemplo, 123 — Centro</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape__base">
+        <div class="container">
+          <p>
+            © 2026 Setor de TI — Secretaria Municipal de Educação. Site-modelo
+            para fins didáticos.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
